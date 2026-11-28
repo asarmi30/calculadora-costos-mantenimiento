@@ -1,6 +1,7 @@
 // Calculadora de costos de mantenimiento
 const actividades = [];
 const VALOR_HORA = 56250; // 9.000.000 / 160 horas al mes
+const CATEGORIAS = ["Correctivo", "Adaptativo", "Perfectivo", "Preventivo"];
 
 // Calcula el costo de una actividad según sus horas y el valor de la hora.
 function calcularCosto(horas, valorHora) {
@@ -15,6 +16,17 @@ function agregarActividad(nombre, categoria, horas) {
     horas: horas,
     costo: calcularCosto(horas, VALOR_HORA),
   });
+}
+
+// Revisa los datos del formulario. Devuelve un mensaje de error, o "" si todo está bien.
+function validarDatos(nombre, horas) {
+  if (nombre.trim() === "") {
+    return "Escriba el nombre de la actividad.";
+  }
+  if (isNaN(horas) || horas <= 0) {
+    return "Las horas deben ser un número mayor que cero.";
+  }
+  return "";
 }
 
 // Muestra la lista de actividades en pantalla.
@@ -37,13 +49,44 @@ function mostrarTotal() {
   document.getElementById("total").textContent = "Total: $ " + total;
 }
 
+// Muestra el subtotal de cada categoría de mantenimiento.
+function mostrarSubtotales() {
+  const contenedor = document.getElementById("subtotales");
+  contenedor.innerHTML = "";
+  CATEGORIAS.forEach((categoria) => {
+    let subtotal = 0;
+    actividades.forEach((a) => {
+      if (a.categoria === categoria) {
+        subtotal = subtotal + a.costo;
+      }
+    });
+    const li = document.createElement("li");
+    li.textContent = categoria + ": $ " + subtotal;
+    contenedor.appendChild(li);
+  });
+}
+
+// Actualiza toda la pantalla.
+function refrescar() {
+  mostrarLista();
+  mostrarTotal();
+  mostrarSubtotales();
+}
+
 // Evento del botón "Agregar": lee el formulario y actualiza la pantalla.
 document.getElementById("agregar").addEventListener("click", () => {
   const nombre = document.getElementById("nombre").value;
   const categoria = document.getElementById("categoria").value;
   const horas = Number(document.getElementById("horas").value);
 
+  const error = validarDatos(nombre, horas);
+  document.getElementById("mensaje").textContent = error;
+  if (error !== "") {
+    return;
+  }
+
   agregarActividad(nombre, categoria, horas);
-  mostrarLista();
-  mostrarTotal();
+  refrescar();
 });
+
+refrescar();
