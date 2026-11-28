@@ -1,54 +1,98 @@
-// Calculadora de costos de mantenimiento
-const actividades = [];
-const VALOR_HORA = 56250; // 9.000.000 / 160 horas al mes
 
-// Calcula el costo de una actividad según sus horas y el valor de la hora.
+
+
+const actividades = [];
+const VALOR_HORA = 56250;
+
+const CATEGORIAS = [
+  "Correctivo",
+  "Adaptativo",
+  "Perfectivo",
+  "Preventivo"
+];
+
+
 function calcularCosto(horas, valorHora) {
   return horas * valorHora;
 }
 
-// Crea una actividad y la guarda en la lista.
+// Agrega una actividad a la lista.
 function agregarActividad(nombre, categoria, horas) {
   actividades.push({
     nombre: nombre,
     categoria: categoria,
     horas: horas,
-    costo: calcularCosto(horas, VALOR_HORA),
+    costo: calcularCosto(horas, VALOR_HORA)
   });
 }
 
-// Revisa los datos del formulario. Devuelve un mensaje de error, o "" si todo está bien.
+// Valida los datos del formulario.
 function validarDatos(nombre, horas) {
   if (nombre.trim() === "") {
     return "Escriba el nombre de la actividad.";
   }
+
   if (isNaN(horas) || horas <= 0) {
     return "Las horas deben ser un número mayor que cero.";
   }
+
   return "";
 }
 
-// Muestra la lista de actividades en pantalla.
+// Muestra la lista de actividades.
 function mostrarLista() {
   const lista = document.getElementById("lista");
   lista.innerHTML = "";
+
   actividades.forEach((a) => {
     const li = document.createElement("li");
-    li.textContent = a.nombre + " (" + a.categoria + "): " + a.horas + " h - $ " + a.costo;
+    li.textContent =
+      a.nombre + " (" + a.categoria + "): " +
+      a.horas + " h - $ " + a.costo;
+
     lista.appendChild(li);
   });
 }
 
-// Calcula el total de las actividades y lo muestra en pantalla.
+// Calcula y muestra total.
 function mostrarTotal() {
   let total = 0;
+
   actividades.forEach((a) => {
-    total = total + a.costo;
+    total += a.costo;
   });
-  document.getElementById("total").textContent = "Total: $ " + total;
+
+  document.getElementById("total").textContent =
+    "Total: $ " + total;
 }
 
-// Evento del botón "Agregar": lee el formulario y actualiza la pantalla.
+// Muestra los subtotales por categoría.
+function mostrarSubtotales() {
+  const contenedor = document.getElementById("subtotales");
+  contenedor.innerHTML = "";
+
+  CATEGORIAS.forEach((categoria) => {
+    let subtotal = 0;
+
+    actividades.forEach((a) => {
+      if (a.categoria === categoria) {
+        subtotal += a.costo;
+      }
+    });
+
+    const li = document.createElement("li");
+    li.textContent = categoria + ": $ " + subtotal;
+    contenedor.appendChild(li);
+  });
+}
+
+function refrescar() {
+  mostrarLista();
+  mostrarTotal();
+  mostrarSubtotales();
+}
+
+
 document.getElementById("agregar").addEventListener("click", () => {
   const nombre = document.getElementById("nombre").value;
   const categoria = document.getElementById("categoria").value;
@@ -56,11 +100,14 @@ document.getElementById("agregar").addEventListener("click", () => {
 
   const error = validarDatos(nombre, horas);
   document.getElementById("mensaje").textContent = error;
+
   if (error !== "") {
     return;
   }
 
   agregarActividad(nombre, categoria, horas);
-  mostrarLista();
-  mostrarTotal();
+  refrescar();
 });
+
+
+refrescar();
