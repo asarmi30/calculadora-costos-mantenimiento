@@ -1,4 +1,3 @@
-
 // Calculadora de costos de mantenimiento
 
 const actividades = [];
@@ -45,18 +44,24 @@ function agregarActividad(nombre, categoria, horas) {
   });
 }
 
-// Muestra la lista de actividades.
+// Muestra la lista de actividades según el filtro seleccionado.
 function mostrarLista() {
   const lista = document.getElementById("lista");
+  const filtro = document.getElementById("filtro").value;
+
   lista.innerHTML = "";
 
-  actividades.forEach((a) => {
-    const li = document.createElement("li");
-    li.textContent =
-      a.nombre + " (" + a.categoria + "): " +
-      a.horas + " h - $ " + a.costo;
-    lista.appendChild(li);
-  });
+  actividades
+    .filter((a) => filtro === "Todas" || a.categoria === filtro)
+    .forEach((a) => {
+      const li = document.createElement("li");
+
+      li.textContent =
+        a.nombre + " (" + a.categoria + "): " +
+        a.horas + " h - $ " + a.costo;
+
+      lista.appendChild(li);
+    });
 }
 
 // Calcula y muestra el total.
@@ -114,6 +119,9 @@ document.getElementById("agregar").addEventListener("click", () => {
   agregarActividad(nombre, categoria, horas);
   refrescar();
 });
+
+// Evento para filtrar las actividades por categoría.
+document.getElementById("filtro").addEventListener("change", mostrarLista);
 
 // Recalcula los costos cuando cambia el valor de la hora.
 document.getElementById("valorHora").addEventListener("input", () => {

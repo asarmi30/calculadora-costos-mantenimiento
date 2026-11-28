@@ -1,19 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de costos de mantenimiento</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <h1>Calculadora de costos de mantenimiento</h1>
 
   <p>
     <label>
       Valor de la hora (COP):
-      <input id="valorHora" type="number" value="56250" min="1">
+      <input id="valorHora" type="number" value="56250">
     </label>
   </p>
 
@@ -27,20 +26,31 @@
       <option>Preventivo</option>
     </select>
 
-    <input id="horas" type="number" placeholder="Horas" min="1">
+    <input id="horas" type="number" placeholder="Horas">
     <button id="agregar">Agregar</button>
   </div>
 
   <p id="mensaje" class="error"></p>
 
+  <h2>Filtrar actividades por categoría</h2>
+
+  <select id="filtro">
+    <option>Todas</option>
+    <option>Correctivo</option>
+    <option>Adaptativo</option>
+    <option>Perfectivo</option>
+    <option>Preventivo</option>
+  </select>
+
   <h2>Actividades registradas</h2>
   <ul id="lista"></ul>
 
-  <h2 id="total"></h2>
+  <p id="total"></p>
 
   <h2>Subtotales por categoría</h2>
   <ul id="subtotales"></ul>
 
   <script src="app.js"></script>
+
 </body>
 </html>
