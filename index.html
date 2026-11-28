@@ -1,27 +1,47 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de costos de mantenimiento</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Calculadora de costos de mantenimiento</h1>
+
   <div class="formulario">
-    <input id="nombre" placeholder="Actividad (ej. Corregir error de login)">
+    <input
+      id="nombre"
+      type="text"
+      placeholder="Actividad (ej. Corregir error de login)"
+    >
+
     <select id="categoria">
       <option>Correctivo</option>
       <option>Adaptativo</option>
       <option>Perfectivo</option>
       <option>Preventivo</option>
     </select>
-    <input id="horas" type="number" placeholder="Horas">
+
+    <input
+      id="horas"
+      type="number"
+      placeholder="Horas"
+    >
+
     <button id="agregar">Agregar</button>
   </div>
+
   <p id="mensaje" class="error"></p>
 
+  <h2>Actividades registradas</h2>
   <ul id="lista"></ul>
-  <p id="total"></p>
+
+  <h2 id="total"></h2>
+
+  <h2>Subtotales por categoría</h2>
+  <ul id="subtotales"></ul>
 
   <script src="app.js"></script>
 </body>
