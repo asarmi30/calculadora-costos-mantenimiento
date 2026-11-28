@@ -7,7 +7,7 @@
 </head>
 <body>
   <h1>Calculadora de costos de mantenimiento</h1>
-
+  <p><label>Valor de la hora (COP): <input id="valorHora" type="number" value="56250"></label></p>
   <div class="formulario">
     <input id="nombre" placeholder="Actividad (ej. Corregir error de login)">
     <select id="categoria">
@@ -19,9 +19,13 @@
     <input id="horas" type="number" placeholder="Horas">
     <button id="agregar">Agregar</button>
   </div>
+  <p id="mensaje" class="error"></p>
 
   <ul id="lista"></ul>
   <p id="total"></p>
+
+  <h2>Subtotales por categoría</h2>
+  <ul id="subtotales"></ul>
 
   <script src="app.js"></script>
 </body>
