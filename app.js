@@ -1,8 +1,8 @@
 
-
+// Calculadora de costos de mantenimiento
 
 const actividades = [];
-const VALOR_HORA = 56250;
+const VALOR_HORA_INICIAL = 56250;
 
 const CATEGORIAS = [
   "Correctivo",
@@ -11,22 +11,18 @@ const CATEGORIAS = [
   "Preventivo"
 ];
 
-
+// Calcula el costo de una actividad.
 function calcularCosto(horas, valorHora) {
   return horas * valorHora;
 }
 
-// Agrega una actividad a la lista.
-function agregarActividad(nombre, categoria, horas) {
-  actividades.push({
-    nombre: nombre,
-    categoria: categoria,
-    horas: horas,
-    costo: calcularCosto(horas, VALOR_HORA)
-  });
+// Obtiene el valor de hora ingresado por el usuario.
+function obtenerValorHora() {
+  const valor = Number(document.getElementById("valorHora").value);
+  return valor > 0 ? valor : VALOR_HORA_INICIAL;
 }
 
-// Valida los datos del formulario.
+// Valida el nombre y las horas.
 function validarDatos(nombre, horas) {
   if (nombre.trim() === "") {
     return "Escriba el nombre de la actividad.";
@@ -39,6 +35,16 @@ function validarDatos(nombre, horas) {
   return "";
 }
 
+// Agrega una actividad una sola vez.
+function agregarActividad(nombre, categoria, horas) {
+  actividades.push({
+    nombre: nombre,
+    categoria: categoria,
+    horas: horas,
+    costo: calcularCosto(horas, obtenerValorHora())
+  });
+}
+
 // Muestra la lista de actividades.
 function mostrarLista() {
   const lista = document.getElementById("lista");
@@ -49,12 +55,11 @@ function mostrarLista() {
     li.textContent =
       a.nombre + " (" + a.categoria + "): " +
       a.horas + " h - $ " + a.costo;
-
     lista.appendChild(li);
   });
 }
 
-// Calcula y muestra total.
+// Calcula y muestra el total.
 function mostrarTotal() {
   let total = 0;
 
@@ -86,13 +91,14 @@ function mostrarSubtotales() {
   });
 }
 
+// Actualiza toda la pantalla.
 function refrescar() {
   mostrarLista();
   mostrarTotal();
   mostrarSubtotales();
 }
 
-
+// Evento único para agregar actividades.
 document.getElementById("agregar").addEventListener("click", () => {
   const nombre = document.getElementById("nombre").value;
   const categoria = document.getElementById("categoria").value;
@@ -109,5 +115,15 @@ document.getElementById("agregar").addEventListener("click", () => {
   refrescar();
 });
 
+// Recalcula los costos cuando cambia el valor de la hora.
+document.getElementById("valorHora").addEventListener("input", () => {
+  const valorHora = obtenerValorHora();
+
+  actividades.forEach((a) => {
+    a.costo = calcularCosto(a.horas, valorHora);
+  });
+
+  refrescar();
+});
 
 refrescar();

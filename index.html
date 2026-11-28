@@ -10,12 +10,15 @@
 <body>
   <h1>Calculadora de costos de mantenimiento</h1>
 
+  <p>
+    <label>
+      Valor de la hora (COP):
+      <input id="valorHora" type="number" value="56250" min="1">
+    </label>
+  </p>
+
   <div class="formulario">
-    <input
-      id="nombre"
-      type="text"
-      placeholder="Actividad (ej. Corregir error de login)"
-    >
+    <input id="nombre" placeholder="Actividad (ej. Corregir error de login)">
 
     <select id="categoria">
       <option>Correctivo</option>
@@ -24,12 +27,7 @@
       <option>Preventivo</option>
     </select>
 
-    <input
-      id="horas"
-      type="number"
-      placeholder="Horas"
-    >
-
+    <input id="horas" type="number" placeholder="Horas" min="1">
     <button id="agregar">Agregar</button>
   </div>
 
