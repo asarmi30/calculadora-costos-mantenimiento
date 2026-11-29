@@ -11,7 +11,7 @@ Cada historia está asociada a una categoría de mantenimiento del SWEBOK. El re
 - Si las horas están vacías, en cero o son negativas, no se agrega la actividad.
 - Se muestra un mensaje que explica el motivo del rechazo.
 
-**Responsable:** Roberto Deart · **Rama:** `feature/HU1-validar-datos`
+**Responsable:** Katherin Rodríguez · **Rama:** `feature/HU1-validar-datos`
 
 ## HU2 - Separar el cálculo de la pantalla (Mantenimiento preventivo)
 
@@ -22,7 +22,7 @@ Cada historia está asociada a una categoría de mantenimiento del SWEBOK. El re
 - Cada función tiene un comentario que explica qué hace.
 - El comportamiento visible de la aplicación no cambia.
 
-**Responsable:** Roberto Deart · **Rama:** `feature/HU2-refactor-funciones`
+**Responsable:** Katherin Rodríguez · **Rama:** `feature/HU2-refactor-funciones`
 
 ## HU3 - Ver el subtotal por categoría (Mantenimiento perfectivo)
 
@@ -32,7 +32,7 @@ Cada historia está asociada a una categoría de mantenimiento del SWEBOK. El re
 - Se muestra el subtotal de Correctivo, Adaptativo, Perfectivo y Preventivo.
 - Los subtotales y el total se actualizan al agregar una actividad.
 
-**Responsable:** Katherin Rodríguez · **Rama:** `feature/HU3-subtotales`
+**Responsable:** Roberto Deart · **Rama:** `feature/HU3-subtotales`
 
 ## HU4 - Cambiar el valor de la hora (Mantenimiento adaptativo)
 
@@ -42,7 +42,7 @@ Cada historia está asociada a una categoría de mantenimiento del SWEBOK. El re
 - Hay un campo para el valor de la hora, con un valor inicial de $ 56.250.
 - Al cambiarlo, los costos se calculan con el nuevo valor.
 
-**Responsable:** Katherin Rodríguez · **Rama:** `feature/HU4-valor-hora`
+**Responsable:** Roberto Deart · **Rama:** `feature/HU4-valor-hora`
 
 ## HU5 - Filtrar por categoría (Mantenimiento perfectivo)
 
