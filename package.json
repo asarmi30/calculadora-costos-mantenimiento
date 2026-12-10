@@ -1,0 +1,11 @@
+{
+  "name": "calculadora-costos-mantenimiento",
+  "version": "1.0.0",
+  "description": "Calculadora de costos de mantenimiento de software (IBERO, Mantenimiento de Software)",
+  "private": true,
+  "scripts": {
+    "test": "node pruebas/ejecutar-todo.js",
+    "regresion": "node pruebas/regresion.js",
+    "metricas": "node herramientas/metricas.js"
+  }
+}
