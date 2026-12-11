@@ -19,12 +19,7 @@
   <div class="formulario">
     <input id="nombre" placeholder="Actividad (ej. Corregir error de login)">
 
-    <select id="categoria">
-      <option>Correctivo</option>
-      <option>Adaptativo</option>
-      <option>Perfectivo</option>
-      <option>Preventivo</option>
-    </select>
+    <select id="categoria"></select>
 
     <input id="horas" type="number" placeholder="Horas">
     <button id="agregar">Agregar</button>
@@ -34,13 +29,7 @@
 
   <h2>Filtrar actividades por categoría</h2>
 
-  <select id="filtro">
-    <option>Todas</option>
-    <option>Correctivo</option>
-    <option>Adaptativo</option>
-    <option>Perfectivo</option>
-    <option>Preventivo</option>
-  </select>
+  <select id="filtro"></select>
 
   <h2>Actividades registradas</h2>
   <ul id="lista"></ul>
@@ -50,7 +39,9 @@
   <h2>Subtotales por categoría</h2>
   <ul id="subtotales"></ul>
 
-  <script src="app.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/vista.js"></script>
+  <script src="js/controlador.js"></script>
 
 </body>
 </html>
