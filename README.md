@@ -1,31 +1,35 @@
 # Calculadora de costos de mantenimiento
 
-Aplicación web sencilla, hecha con HTML, CSS y JavaScript, que calcula el costo de actividades de mantenimiento de software según su categoría (correctivo, adaptativo, perfectivo y preventivo). Es el proyecto de la Actividad 4 del módulo Mantenimiento de Software (Corporación Universitaria Iberoamericana), con el que se practica el versionamiento colaborativo con Git y GitHub. Se relaciona con la Actividad 2, donde se estimaron los costos de mantenimiento de un producto SaaS.
+Aplicación web para calcular costos de actividades de mantenimiento de software según su categoría: correctivo, adaptativo, perfectivo y preventivo.
 
-## Cómo ejecutarla
+## Cómo ejecutar
 
-No requiere instalación. Descargue o clone el repositorio y abra `index.html` en el navegador.
+Abre el archivo `index.html` en Google Chrome. No requiere instalación.
 
-## Estructura
+## Estructura del proyecto
 
-- `index.html`: página principal.
-- `app.js`: lógica de cálculo y lista de actividades.
-- `style.css`: estilos.
-- `docs/historias-de-usuario.md`: historias de usuario del proyecto.
+- `index.html`: estructura de la aplicación.
+- `js/modelo.js`: reglas de negocio y cálculos.
+- `js/vista.js`: elementos visuales e interacción con el DOM.
+- `js/controlador.js`: conecta el modelo y la vista.
+- `pruebas/`: pruebas de regresión y pruebas unitarias.
+- `herramientas/metricas.js`: análisis de métricas del código.
+- `docs/`: documentación del proyecto.
+
+## Pruebas
+
+Ejecutar en la terminal:
+
+`npm test`
+
+Resultado final: todas las pruebas aprobadas.
 
 ## Integrantes
 
 - Roberto Mario Deart Pérez
 - Katherin Dayana Rodríguez Cruz
-- Ana María Sarmiento Nuñez
+- Ana María Sarmiento Núñez
 
-## Flujo de ramas
+## Reingeniería
 
-- `main`: versión estable e integrada.
-- `develop`: desarrollo, donde se reúnen las funcionalidades terminadas.
-- `test`: pruebas antes de pasar a `main`.
-- `feature/HUx-nombre`: una rama por historia de usuario.
-
-## Convención de commits
-
-Los mensajes indican el tipo de cambio y la historia: `fix(HU1): ...`, `refactor(HU2): ...`, `feat(HU3): ...`, `feat(HU4): ...`, `feat(HU5): ...`.
+Se reorganizó el código utilizando la arquitectura Modelo-Vista-Controlador (MVC), separando las reglas de negocio, la presentación y el control de la aplicación.
